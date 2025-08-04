@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy vs Monogamy: Ex Era Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            margin-bottom: 20px;
+            border: 2px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2.8rem;
+            color: #ffcc00;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00; }
+            to { text-shadow: 0 0 20px #ffcc00, 0 0 30px #ffcc00; }
+        }
+        
+        .level-indicator {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ff9966;
+            font-weight: 600;
+        }
+        
+        .question-container {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        .question {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .option {
+            background: linear-gradient(145deg, rgba(255, 153, 102, 0.3), rgba(255, 204, 0, 0.2));
+            border: 2px solid rgba(255, 204, 0, 0.4);
+            border-radius: 12px;
+            padding: 18px;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option:hover {
+            background: linear-gradient(145deg, rgba(255, 153, 102, 0.5), rgba(255, 204, 0, 0.4));
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .option:active {
+            transform: scale(0.98);
+        }
+        
+        .option.correct {
+            background: linear-gradient(145deg, rgba(76, 175, 80, 0.6), rgba(129, 199, 132, 0.4));
+            border-color: #4CAF50;
+            animation: pulse 0.6s;
+        }
+        
+        .option.incorrect {
+            background: linear-gradient(145deg, rgba(244, 67, 54, 0.6), rgba(239, 83, 80, 0.4));
+            border-color: #F44336;
+            animation: shake 0.6s;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .score-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+        
+        .score {
+            color: #ffcc00;
+            font-weight: 600;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff9966, #ffcc00);
+            width: 1%;
+            transition: width 0.8s ease;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+        }
+        
+        .feedback {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-top: 25px;
+            min-height: 40px;
+            color: #ffcc00;
+            font-weight: 500;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .game-over {
+            display: none;
+            text-align: center;
+            animation: zoomIn 0.5s;
+        }
+        
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .game-over h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .restart-btn {
+            background: linear-gradient(90deg, #ff9966, #ffcc00);
+            border: none;
+            border-radius: 35px;
+            padding: 15px 35px;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .restart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .sound-toggle, .voice-toggle {
+            position: fixed;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            border: 2px solid rgba(255, 204, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .sound-toggle:hover, .voice-toggle:hover {
+            background: rgba(255, 204, 0, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .sound-toggle {
+            top: 20px;
+            right: 20px;
+        }
+        
+        .voice-toggle {
+            top: 90px;
+            right: 20px;
+        }
+        
+        .sound-toggle i, .voice-toggle i {
+            font-size: 24px;
+            color: #ffcc00;
+        }
+        
+        .start-screen {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .start-btn {
+            background: linear-gradient(90deg, #ff9966, #ffcc00);
+            border: none;
+            border-radius: 40px;
+            padding: 18px 45px;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 35px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .start-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .character {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 150px;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="30" r="20" fill="%23ffcc00"/><path d="M30,60 Q50,40 70,60 L70,90 Q50,100 30,90 Z" fill="%23ff9966"/><circle cx="40" cy="25" r="3" fill="%23000"/><circle cx="60" cy="25" r="3" fill="%23000"/><path d="M40,35 Q50,40 60,35" stroke="%23000" stroke-width="2" fill="none"/></svg>') no-repeat center;
+            background-size: contain;
+            animation: bounce 2s infinite;
+            z-index: 50;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .level-complete {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            border: 3px solid #ffcc00;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            z-index: 200;
+            display: none;
+            animation: levelUpAnim 1s;
+        }
+        
+        @keyframes levelUpAnim {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        .level-complete h3 {
+            font-size: 2.5rem;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+        
+        .level-complete p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .continue-btn {
+            background: linear-gradient(90deg, #ff9966, #ffcc00);
+            border: none;
+            border-radius: 30px;
+            padding: 12px 30px;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .question {
+                font-size: 1.3rem;
+            }
+            
+            .character {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sound-toggle" id="soundToggle">
+        <i class="fas fa-volume-up"></i>
+    </div>
+    
+    <div class="voice-toggle" id="voiceToggle">
+        <i class="fas fa-microphone"></i>
+    </div>
+    
+    <div class="character" id="character"></div>
+    
+    <div class="container">
+        <h1>Polygamy vs Monogamy: Ex Era Game</h1>
+        
+        <div class="start-screen" id="startScreen">
+            <p class="question">Maligayang pagdating sa Polygamy vs Monogamy: Ex Era Game! Subukan ang iyong kaalaman tungkol sa relasyon, pag-move on, at iba't ibang sitwasyon sa pag-ibig. Handa ka na ba?</p>
+            <button class="start-btn" id="startBtn">MAGSIMULA NA</button>
+        </div>
+        
+        <div id="gameScreen" style="display: none;">
+            <div class="level-indicator">Level <span id="currentLevel">1</span> / 100</div>
+            
+            <div class="score-container">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="score">Lives: <span id="lives">3</span></div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question" id="question">Question will appear here</div>
+                <div class="options" id="options">
+                    <!-- Options will be generated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="feedback" id="feedback"></div>
+        </div>
+        
+        <div class="game-over" id="gameOver">
+            <h2>Game Over!</h2>
+            <p class="question">Ang iyong final score: <span id="finalScore">0</span></p>
+            <p class="question" id="gameOverMessage">Try again!</p>
+            <button class="restart-btn" id="restartBtn">PLAY AGAIN</button>
+        </div>
+    </div>
+    
+    <div class="level-complete" id="levelComplete">
+        <h3>Level Complete!</h3>
+        <p>Score: <span id="levelScore">0</span></p>
+        <button class="continue-btn" id="continueBtn">CONTINUE</button>
+    </div>
+
+    <script>
+        // Game data with 100 levels of questions
+        const gameData = [
+            // Level 1-10: Moving On
+            {
+                question: "Ano ang unang hakbang sa pag-move on mula sa isang break-up?",
+                options: ["Tanggalin lahat ng mga bagay na magpapaalala sa ex", "Maghanap agad ng bago", "I-post sa social media", "Manatiling mag-isa"],
+                correct: 0,
+                explanation: "Ang pagtanggal ng mga bagay na magpapaalala sa ex ay isang epektibong paraan upang simulan ang proseso ng pag-move on."
+            },
+            {
+                question: "Ano ang tawag sa taong ginagamit upang mapag-isipan ang ex?",
+                options: ["Rebound", "Third party", "Third wheel", "Soulmate"],
+                correct: 0,
+                explanation: "Ang rebound ay isang tao na ginagamit upang makalimot o mapag-isipan ang dating kasintahan."
+            },
+            {
+                question: "Ano ang dapat gawin kung makita mo ang ex mo na may kasamang bago?",
+                options: ["Humingi ng litrato kasama sila", "Iwasan ang eye contact", "Lumapit at magpasalamat", "Magpakitang gilas"],
+                correct: 1,
+                explanation: "Ang pag-iwas ng eye contact ay maaaring makatulong upang maiwasan ang anumang awkward na sitwasyon at emosyon."
+            },
+            {
+                question: "Ano ang 'no contact rule' sa pag-move on?",
+                options: ["Walang komunikasyon sa ex", "Walang communication sa friends", "Walang communication sa pamilya", "Walang communication sa sarili"],
+                correct: 0,
+                explanation: "Ang 'no contact rule' ay ang pagtigil sa anumang form ng komunikasyon sa ex upang makapag-move on nang maayos."
+            },
+            {
+                question: "Ano ang dapat gawin kung nag-text ang ex mo?",
+                options: ["Reply agad", "Huwag pansinin", "I-block", "Itago ang phone"],
+                correct: 2,
+                explanation: "Kung seryoso kang mag-move on, ang pag-block sa ex ay isang epektibong paraan upang maiwasan ang komunikasyon."
+            },
+            {
+                question: "Ano ang tawag sa pagiging emotionally attached sa ex kahit tapos na ang relasyon?",
+                options: ["Emotional baggage", "Rebound", "Third wheel", "Soulmate"],
+                correct: 0,
+                explanation: "Ang emotional baggage ay ang mga emosyon at karanasan mula sa nakaraang relasyon na dinadala sa bagong relasyon o buhay."
+            },
+            {
+                question: "Ano ang dapat gawin upang mapabilis ang pag-move on?",
+                options: ["Mag-focus sa sarili", "Maghanap agad ng bago", "Umiyak araw-araw", "Mag-post sa social media"],
+                correct: 0,
+                explanation: "Ang pag-focus sa sarili ay isang mahalagang hakbang sa pag-move on upang muling makahanap ng sariling identidad."
+            },
+            {
+                question: "Ano ang tawag sa pag-uwi sa ex matapos ang break-up?",
+                options: ["Reconciliation", "Rebound", "Third party", "Third wheel"],
+                correct: 0,
+                explanation: "Ang reconciliation ay ang pagbabalang-loob at pagkakaisang muli ng dating magkasintahan."
+            },
+            {
+                question: "Ano ang dapat gawin kung ikaw ay naging third party?",
+                options: ["Ituloy ang relasyon", "Humingi ng tawad sa taong nasaktan", "Magtago", "I-post sa social media"],
+                correct: 1,
+                explanation: "Kung ikaw ay naging third party, ang paghingi ng tawad sa taong nasaktan ay isang hakbang tungo sa pagbabago."
+            },
+            {
+                question: "Ano ang tawag sa taong laging kasama sa magkasintahan?",
+                options: ["Third wheel", "Rebound", "Third party", "Soulmate"],
+                correct: 0,
+                explanation: "Ang third wheel ay isang tao na laging kasama sa magkasintahan na nagiging sanhi ng kakaibang sitwasyon."
+            },
+            
+            // Level 11-20: Monogamy
+            {
+                question: "Ano ang kahulugan ng monogamy?",
+                options: ["Pagkakaroon ng isang kasintahan lang", "Pagkakaroon ng maraming kasintahan", "Pagiging single", "Pag-asawa"],
+                correct: 0,
+                explanation: "Ang monogamy ay ang pagkakaroon ng isang romantic partner o kasintahan lang sa isang panahon."
+            },
+            {
+                question: "Ano ang isa sa mga hamon ng monogamy?",
+                options: ["Kakulangan sa variety", "Maraming options", "Madaling makahanap ng kapalit", "Walang commitment"],
+                correct: 0,
+                explanation: "Isa sa mga hamon ng monogamy ay ang kakulangan sa variety o pagkakaroon ng iisang partner lang."
+            },
+            {
+                question: "Ano ang isa sa mga benepisyo ng monogamy?",
+                options: ["Malalim na koneksyon", "Maraming options", "Walang commitment", "Madaling makahanap ng kapalit"],
+                correct: 0,
+                explanation: "Ang monogamy ay nagbibigay-daan sa malalim na koneksyon sa pagitan ng magkapareha dahil sa pagtuon sa iisang relasyon."
+            },
+            {
+                question: "Ano ang tawag sa pagtataksil sa monogamous relationship?",
+                options: ["Infidelity", "Polygamy", "Bigamy", "Third party"],
+                correct: 0,
+                explanation: "Ang infidelity o pagtataksil ay ang paglabag sa monogamous relationship sa pamamagitan ng pagkakaroon ng ibang romantic partner."
+            },
+            {
+                question: "Ano ang dapat gawin kung nahuli mo ang iyong partner na may ibang tao?",
+                options: ["Mag-usap nang maayos", "Magwala sa social media", "Gumanti", "Manahimik"],
+                correct: 0,
+                explanation: "Ang pag-uusap nang maayos ay ang pinakamainam na paraan upang malutas ang anumang problema sa relasyon."
+            },
+            {
+                question: "Ano ang isa sa mga palatandaan ng isang healthy monogamous relationship?",
+                options: ["Trust", "Possessiveness", "Jealousy", "Control"],
+                correct: 0,
+                explanation: "Ang trust o pagtitiwala ay isa sa mga mahahalagang elemento ng isang healthy monogamous relationship."
+            },
+            {
+                question: "Ano ang dapat gawin upang mapanatili ang monogamous relationship?",
+                options: ["Open communication", "Pagiging secretive", "Pag-iwas sa usapan", "Pagtataksil"],
+                correct: 0,
+                explanation: "Ang open communication ay mahalaga upang mapanatili ang isang monogamous relationship na healthy at strong."
+            },
+            {
+                question: "Ano ang tawag sa pagkakaroon ng romantic relationship sa labas ng kasal?",
+                options: ["Affair", "Polygamy", "Bigamy", "Third party"],
+                correct: 0,
+                explanation: "Ang affair ay ang pagkakaroon ng romantic relationship sa labas ng kasal o committed relationship."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan ng pagkabigo ng monogamous relationship?",
+                options: ["Lack of communication", "Too much communication", "Too much trust", "Too much love"],
+                correct: 0,
+                explanation: "Ang lack of communication o kakulangan sa komunikasyon ay isa sa mga pangunahing dahilan ng pagkabigo ng monogamous relationship."
+            },
+            {
+                question: "Ano ang dapat gawin kung nahihirapan ka sa monogamous relationship?",
+                options: ["Mag-usap sa partner", "Maghanap ng ibang tao", "Magtago", "Wakasan agad"],
+                correct: 0,
+                explanation: "Ang pag-uusap sa partner tungkol sa iyong mga hinaing ay mahalaga upang malutas ang mga problema sa relasyon."
+            },
+            
+            // Level 21-30: Polygamy
+            {
+                question: "Ano ang kahulugan ng polygamy?",
+                options: ["Pagkakaroon ng maraming asawa", "Pagkakaroon ng isang asawa", "Pagiging single", "Paghihiwalay"],
+                correct: 0,
+                explanation: "Ang polygamy ay ang pagkakaroon ng maraming asawa sa isang panahon."
+            },
+            {
+                question: "Ano ang tawag sa pagkakaroon ng maraming asawang babae?",
+                options: ["Polygyny", "Polyandry", "Monogamy", "Bigamy"],
+                correct: 0,
+                explanation: "Ang polygyny ay ang tawag sa pagkakaroon ng isang lalaki na may maraming asawang babae."
+            },
+            {
+                question: "Ano ang tawag sa pagkakaroon ng maraming asawang lalaki?",
+                options: ["Polyandry", "Polygyny", "Monogamy", "Bigamy"],
+                correct: 0,
+                explanation: "Ang polyandry ay ang tawag sa pagkakaroon ng isang babae na may maraming asawang lalaki."
+            },
+            {
+                question: "Saan sa mundo karaniwan ang polygamy?",
+                options: ["Middle East at Africa", "Europe", "North America", "Antarctica"],
+                correct: 0,
+                explanation: "Ang polygamy ay karaniwan sa mga bansa sa Middle East at Africa, lalo na sa mga Muslim na bansa."
+            },
+            {
+                question: "Ano ang isa sa mga benepisyo ng polygamy ayon sa mga tagapagtaguyod nito?",
+                options: ["Economic stability", "Emotional stress", "Jealousy", "Conflict"],
+                correct: 0,
+                explanation: "Ayon sa mga tagapagtaguyod ng polygamy, isa sa mga benepisyo nito ay ang economic stability dahil sa maraming nag-aambag sa pamilya."
+            },
+            {
+                question: "Ano ang isa sa mga hamon ng polygamy?",
+                options: ["Jealousy", "Too much love", "Too much trust", "Too much communication"],
+                correct: 0,
+                explanation: "Ang jealousy o pagkamapagselos ay isa sa mga pangunahing hamon sa polygamous relationships."
+            },
+            {
+                question: "Ano ang dapat gawin upang mapanatili ang pagkakaisa sa isang polygamous family?",
+                options: ["Fair treatment", "Favoritism", "Secrecy", "Competition"],
+                correct: 0,
+                explanation: "Ang fair treatment o pantay na pagtrato sa lahat ng asawa at anak ay mahalaga upang mapanatili ang pagkakaisa sa isang polygamous family."
+            },
+            {
+                question: "Ano ang tawag sa unang asawa sa isang polygamous marriage?",
+                options: ["Chief wife", "Second wife", "Third wife", "Favorite wife"],
+                correct: 0,
+                explanation: "Ang chief wife o unang asawa ay karaniwang may mas mataas na posisyon sa isang polygamous marriage."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan kung bakit pinipili ng iba ang polygamy?",
+                options: ["Religious beliefs", "Lack of love", "Lack of commitment", "Lack of trust"],
+                correct: 0,
+                explanation: "Ang ilang tao ay pumipili ng polygamy dahil sa kanilang religious beliefs o paniniwala sa relihiyon."
+            },
+            {
+                question: "Ano ang dapat gawin kung ikaw ay hindi komportable sa polygamous relationship?",
+                options: ["Mag-usap sa partner", "Manatili kahit hindi masaya", "Magtago", "Gumanti"],
+                correct: 0,
+                explanation: "Ang pag-uusap sa partner tungkol sa iyong mga nararamdaman ay mahalaga upang malutas ang anumang problema sa relasyon."
+            },
+            
+            // Level 31-40: Bigamy
+            {
+                question: "Ano ang kahulugan ng bigamy?",
+                options: ["Pagkakaroon ng dalawang legal na asawa", "Pagkakaroon ng maraming asawa", "Pagkakaroon ng isang asawa", "Pagiging single"],
+                correct: 0,
+                explanation: "Ang bigamy ay ang pagkakasal sa isa pang tao habang mayroon nang legal na asawa."
+            },
+            {
+                question: "Ano ang kaibahan ng bigamy sa polygamy?",
+                options: ["Bigamy ay ilegal sa karamihan ng mga bansa", "Polygamy ay ilegal sa lahat ng bansa", "Bigamy ay legal sa lahat ng bansa", "Polygamy ay parehas sa bigamy"],
+                correct: 0,
+                explanation: "Ang pangunahing kaibahan ng bigamy sa polygamy ay ang bigamy ay ilegal sa karamihan ng mga bansa, samantalang ang polygamy ay legal sa ilang bansa."
+            },
+            {
+                question: "Ano ang parusa sa bigamy sa Pilipinas?",
+                options: ["Prision mayor", "Community service", "Fine only", "No punishment"],
+                correct: 0,
+                explanation: "Sa Pilipinas, ang bigamy ay may parusang prision mayor na may minimum na 6 na taon at 1 araw hanggang maximum na 12 na taon."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan ng bigamy?",
+                options: ["Deception", "Love", "Commitment", "Trust"],
+                correct: 0,
+                explanation: "Ang deception o panloloko ay isa sa mga pangunahing dahilan ng bigamy."
+            },
+            {
+                question: "Ano ang dapat gawin kung malaman mong ikaw ay biktima ng bigamy?",
+                options: ["Mag-file ng kaso", "Manatili sa relasyon", "Magtago", "Gumanti"],
+                correct: 0,
+                explanation: "Kung ikaw ay biktima ng bigamy, ang pag-file ng kaso sa korte ay angkop na aksyon."
+            },
+            {
+                question: "Ano ang tawag sa taong kasal sa dalawang tao nang hindi alam ng isa?",
+                options: ["Bigamist", "Polygamist", "Monogamist", "Single"],
+                correct: 0,
+                explanation: "Ang bigamist ay ang tawag sa taong kasal sa dalawang tao nang hindi alam ng isa."
+            },
+            {
+                question: "Ano ang epekto ng bigamy sa mga anak?",
+                options: ["Emotional trauma", "Happiness", "Stability", "Security"],
+                correct: 0,
+                explanation: "Ang bigamy ay maaaring magdulot ng emotional trauma sa mga anak dahil sa komplikadong sitwasyon ng pamilya."
+            },
+            {
+                question: "Ano ang dapat gawin upang maiwasan ang bigamy?",
+                options: ["Check the civil status", "Trust blindly", "Don't ask questions", "Assume everything is fine"],
+                correct: 0,
+                explanation: "Ang pag-check ng civil status ng iyong partner bago magpakasal ay mahalaga upang maiwasan ang bigamy."
+            },
+            {
+                question: "Ano ang isa sa mga legal na dahilan ng pag-aannul dahil sa bigamy?",
+                options: ["Fraud", "Love", "Commitment", "Trust"],
+                correct: 0,
+                explanation: "Ang fraud o panloloko ay isa sa mga legal na dahilan ng pag-aannul dahil sa bigamy."
+            },
+            {
+                question: "Ano ang dapat gawin kung ang iyong partner ay may ibang pamilya?",
+                options: ["Confront the partner", "Ignore the situation", "Accept it silently", "Leave without explanation"],
+                correct: 0,
+                explanation: "Ang pagharap sa partner tungkol sa sitwasyon ay mahalaga upang malaman ang katotohanan at kung ano ang dapat gawin."
+            },
+            
+            // Level 41-50: Third Party
+            {
+                question: "Ano ang kahulugan ng third party?",
+                options: ["Taong pumapasok sa relasyon ng dalawa", "Kaibigan ng magkapareha", "Kamag-anak ng magkapareha", "Kasama sa date"],
+                correct: 0,
+                explanation: "Ang third party ay isang tao na pumapasok sa relasyon ng dalawa at naging dahilan ng problema o hiwalay."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan kung bakit may nagiging third party?",
+                options: ["Lack of attention in the relationship", "Too much love", "Too much attention", "Perfect relationship"],
+                correct: 0,
+                explanation: "Ang lack of attention sa relationship ay isa sa mga karaniwang dahilan kung bakit may mga taong naghahanap ng atensyon sa labas ng relasyon."
+            },
+            {
+                question: "Ano ang dapat gawin kung may third party sa iyong relasyon?",
+                options: ["Communicate with your partner", "Fight the third party", "Ignore the situation", "Leave immediately"],
+                correct: 0,
+                explanation: "Ang pag-uusap sa partner tungkol sa sitwasyon ay angkop na paraan upang malutas ang problema."
+            },
+            {
+                question: "Ano ang isa sa mga palatandaan na may third party sa relasyon?",
+                options: ["Secretive behavior", "More attention", "More time together", "More gifts"],
+                correct: 0,
+                explanation: "Ang secretive behavior o pagiging lihim sa mga galaw at aktibidad ay isa sa mga palatandaan na may third party sa relasyon."
+            },
+            {
+                question: "Ano ang dapat gawin kung ikaw ay naging third party?",
+                options: ["End the relationship", "Continue secretly", "Tell the partner", "Fight for the relationship"],
+                correct: 0,
+                explanation: "Kung ikaw ay naging third party, ang pagwakas ng relasyon ay angkop na aksyon upang maiwasan ang pagkasakit ng iba."
+            },
+            {
+                question: "Ano ang tawag sa taong palaging nagsisilbing third party?",
+                options: ["Homewrecker", "Savior", "Helper", "Friend"],
+                correct: 0,
+                explanation: "Ang homewrecker ay ang tawag sa taong palaging nagsisilbing third party at sumisira sa relasyon ng iba."
+            },
+            {
+                question: "Ano ang isa sa mga epekto ng pagiging third party?",
+                options: ["Guilt", "Happiness", "Peace", "Satisfaction"],
+                correct: 0,
+                explanation: "Ang guilt o pagsisisi ay isa sa mga karaniwang epekto ng pagiging third party."
+            },
+            {
+                question: "Ano ang dapat gawin upang maiwasan ang pagiging third party?",
+                options: ["Respect relationships", "Flirt with committed people", "Ignore boundaries", "Pursue whoever you want"],
+                correct: 0,
+                explanation: "Ang pagrespeto sa mga relasyon ay mahalaga upang maiwasan ang pagiging third party."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan kung bakit umaamin ang third party?",
+                options: ["Guilt", "Love", "Happiness", "Excitement"],
+                correct: 0,
+                explanation: "Ang guilt o pagsisisi ay isa sa mga pangunahing dahilan kung bakit umaamin ang third party."
+            },
+            {
+                question: "Ano ang dapat gawin kung ang iyong kaibigan ay naging third party?",
+                options: ["Advise to end the relationship", "Support the affair", "Join the affair", "Ignore the situation"],
+                correct: 0,
+                explanation: "Ang pagpapayo sa kaibigan na wakasan ang relasyon ay angkop na aksyon bilang tunay na kaibigan."
+            },
+            
+            // Level 51-60: Third Wheel
+            {
+                question: "Ano ang kahulugan ng third wheel?",
+                options: ["Taong sobra sa magkapareha", "Third party", "Rebound", "Soulmate"],
+                correct: 0,
+                explanation: "Ang third wheel ay isang tao na kasama ng isang magkapareha na nagiging sanhi ng kakaibang sitwasyon."
+            },
+            {
+                question: "Ano ang dapat gawin kung ikaw ay naging third wheel?",
+                options: ["Excuse yourself", "Stay and feel awkward", "Complain", "Flirt with one of them"],
+                correct: 0,
+                explanation: "Kung ikaw ay naging third wheel, ang pagpaalam sa maayos ay angkop na paraan upang maiwasan ang kakaibang sitwasyon."
+            },
+            {
+                question: "Ano ang isa sa mga palatandaan na ikaw ay third wheel?",
+                options: ["Feeling out of place", "Feeling included", "Feeling happy", "Feeling comfortable"],
+                correct: 0,
+                explanation: "Ang pagkaramdam na out of place o hindi kabilang ay isa sa mga palatandaan na ikaw ay third wheel."
+            },
+            {
+                question: "Ano ang dapat gawin ng magkapareha kung may kasamang third wheel?",
+                options: ["Include the third wheel in conversations", "Ignore the third wheel", "Ask the third wheel to leave", "Flirt with each other"],
+                correct: 0,
+                explanation: "Ang pagbibigay-pansin at pagsasama sa third wheel sa mga usapan ay mahalaga upang maiwasan ang kakaibang sitwasyon."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan kung bakit may third wheel?",
+                options: ["Lack of privacy", "Too much privacy", "No friends", "No family"],
+                correct: 0,
+                explanation: "Ang lack of privacy o kakulangan sa privacy ay isa sa mga dahilan kung bakit may mga third wheel sa mga date o lakad."
+            },
+            {
+                question: "Ano ang dapat gawin upang maiwasan ang pagiging third wheel?",
+                options: ["Give couples space", "Always join couples", "Invite yourself", "Don't take hints"],
+                correct: 0,
+                explanation: "Ang pagbibigay ng space sa mga magkapareha ay mahalaga upang maiwasan ang pagiging third wheel."
+            },
+            {
+                question: "Ano ang tawag sa taong palaging naging third wheel?",
+                options: ["Tagalong", "Popular", "Social butterfly", "Life of the party"],
+                correct: 0,
+                explanation: "Ang tagalong ay ang tawag sa taong palaging sumasama sa mga magkapareha kahit hindi inimbita."
+            },
+            {
+                question: "Ano ang isa sa mga epekto ng pagiging third wheel?",
+                options: ["Feeling lonely", "Feeling loved", "Feeling included", "Feeling happy"],
+                correct: 0,
+                explanation: "Ang pagkaramdam ng pag-iisa o loneliness ay isa sa mga epekto ng pagiging third wheel."
+            },
+            {
+                question: "Ano ang dapat gawin kung ang iyong kaibigan ay palaging naging third wheel?",
+                options: ["Talk to them about it", "Ignore the situation", "Avoid them", "Make fun of them"],
+                correct: 0,
+                explanation: "Ang pag-uusap sa kaibigan tungkol sa sitwasyon ay mahalaga upang matulungan silang maunawaan ang sitwasyon."
+            },
+            {
+                question: "Ano ang isa sa mga paraan upang hindi maging third wheel?",
+                options: ["Bring your own partner", "Go alone", "Arrive late", "Leave early"],
+                correct: 0,
+                explanation: "Ang pagdala ng sariling partner ay isang paraan upang maiwasan ang pagiging third wheel."
+            },
+            
+            // Level 61-70: Rebound
+            {
+                question: "Ano ang kahulugan ng rebound?",
+                options: ["Taong ginagamit pagkatapos ng break-up", "Taong minahal ng buong buhay", "Taong naging dahilan ng break-up", "Taong nakipaghiwalay"],
+                correct: 0,
+                explanation: "Ang rebound ay isang tao na ginagamit upang makalimot o mapag-isipan ang dating kasintahan pagkatapos ng break-up."
+            },
+            {
+                question: "Ano ang isa sa mga palatandaan na ikaw ay rebound?",
+                options: ["Being compared to the ex", "Being treated specially", "Being introduced to family", "Being loved unconditionally"],
+                correct: 0,
+                explanation: "Ang paghahambing sa ex ay isa sa mga malinaw na palatandaan na ikaw ay rebound."
+            },
+            {
+                question: "Ano ang dapat gawin kung malaman mong ikaw ay rebound?",
+                options: ["Confront the person", "Stay in the relationship", "Ignore the situation", "Revenge"],
+                correct: 0,
+                explanation: "Ang pagharap sa tao tungkol sa sitwasyon ay mahalaga upang malaman kung ano ang tunay na nararamdaman nila."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan kung bakit may mga rebound?",
+                options: ["Fear of being alone", "Love", "Commitment", "Happiness"],
+                correct: 0,
+                explanation: "Ang takot sa pag-iisa o fear of being alone ay isa sa mga pangunahing dahilan kung bakit may mga rebound."
+            },
+            {
+                question: "Ano ang dapat gawin upang maiwasan ang pagiging rebound?",
+                options: ["Take time to heal before dating", "Date immediately", "Ignore your feelings", "Pretend to be happy"],
+                correct: 0,
+                explanation: "Ang pagbibigay ng sapat na oras upang gumaling bago mag-date muli ay mahalaga upang maiwasan ang pagiging rebound."
+            },
+            {
+                question: "Ano ang tawag sa paglipat mula sa isang rebound sa isa pang rebound?",
+                options: ["Rebound cycle", "Love cycle", "Relationship cycle", "Dating cycle"],
+                correct: 0,
+                explanation: "Ang rebound cycle ay ang paglipat mula sa isang rebound sa isa pang rebound nang hindi pa gumagaling mula sa nakaraang relasyon."
+            },
+            {
+                question: "Ano ang isa sa mga epekto ng rebound relationship?",
+                options: ["Unrealistic expectations", "Realistic expectations", "No expectations", "Low expectations"],
+                correct: 0,
+                explanation: "Ang unrealistic expectations o hindi realistikong inaasahan ay isa sa mga epekto ng rebound relationship."
+            },
+            {
+                question: "Ano ang dapat gawin kung ang iyong rebound ay umibig sa iyo?",
+                options: ["Be honest about your feelings", "Pretend to love them back", "Ignore their feelings", "Break up immediately"],
+                correct: 0,
+                explanation: "Ang pagiging tapat tungkol sa iyong mga nararamdaman ay mahalaga upang maiwasan ang pagkasakit ng iba."
+            },
+            {
+                question: "Ano ang isa sa mga paraan upang malaman kung serious ang tao sa iyo o ikaw ay lang rebound?",
+                options: ["Observe their actions", "Listen to their words", "Ask their friends", "Trust blindly"],
+                correct: 0,
+                explanation: "Ang pagmamasid sa mga galaw ng tao ay mas mabisang paraan upang malaman kung serious sila o ikaw ay lang rebound."
+            },
+            {
+                question: "Ano ang dapat gawin kung ang iyong ex ay may rebound?",
+                options: ["Focus on your own healing", "Contact the rebound", "Try to win them back", "Post on social media"],
+                correct: 0,
+                explanation: "Ang pagtuon sa sariling paggaling ay mahalaga upang makapag-move on nang maayos."
+            },
+            
+            // Level 71-80: Break Up Games
+            {
+                question: "Ano ang ibig sabihin ng 'break up games'?",
+                options: ["Mga laro na nagpapahirap sa break-up", "Mga laro na nagpapadali sa break-up", "Mga laro na ginagawa pagkatapos ng break-up", "Mga laro na nagiging dahilan ng break-up"],
+                correct: 0,
+                explanation: "Ang break up games ay mga laro o stratehiya na ginagamit upang magpapahirap sa proseso ng break-up."
+            },
+            {
+                question: "Ano ang isa sa mga karaniwang break up games?",
+                options: ["Ghosting", "Talking honestly", "Meeting in person", "Explaining the reasons"],
+                correct: 0,
+                explanation: "Ang ghosting o biglang pagtatago o pagtigil sa komunikasyon ay isa sa mga karaniwang break up games."
+            },
+            {
+                question: "Ano ang dapat gawin kung ang iyong partner ay naglalaro ng break up games?",
+                options: ["Confront them", "Play along", "Ignore them", "Revenge"],
+                correct: 0,
+                explanation: "Ang pagharap sa partner tungkol sa kanilang mga laro ay mahalaga upang malaman ang tunay na sitwasyon."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan kung bakit may mga break up games?",
+                options: ["Fear of confrontation", "Love", "Honesty", "Respect"],
+                correct: 0,
+                explanation: "Ang takot sa pagharap o fear of confrontation ay isa sa mga dahilan kung bakit may mga break up games."
+            },
+            {
+                question: "Ano ang dapat gawin upang maiwasan ang break up games?",
+                options: ["Communicate honestly", "Play games", "Ignore problems", "Avoid confrontation"],
+                correct: 0,
+                explanation: "Ang pag-uusap nang tapat at honesto ay mahalaga upang maiwasan ang break up games."
+            },
+            {
+                question: "Ano ang tawag sa pag-iwan ng tao nang walang paliwanag?",
+                options: ["Ghosting", "Breadcrumbing", "Zombieing", "Benching"],
+                correct: 0,
+                explanation: "Ang ghosting ay ang biglang pagtatago o pag-iwan ng tao nang walang paliwanag."
+            },
+            {
+                question: "Ano ang tawag sa pagbigay ng maliit na pag-asa pero hindi totoong commitment?",
+                options: ["Breadcrumbing", "Ghosting", "Zombieing", "Benching"],
+                correct: 0,
+                explanation: "Ang breadcrumbing ay ang pagbigay ng maliit na pag-asa pero hindi totoong commitment sa isang tao."
+            },
+            {
+                question: "Ano ang tawag sa pagbabalik ng taong nag-ghost sa iyo?",
+                options: ["Zombieing", "Ghosting", "Breadcrumbing", "Benching"],
+                correct: 0,
+                explanation: "Ang zombieing ay ang pagbabalik ng taong nag-ghost sa iyo na parang walang nangyari."
+            },
+            {
+                question: "Ano ang tawag sa pagpanatili ng tao bilang backup option?",
+                options: ["Benching", "Ghosting", "Breadcrumbing", "Zombieing"],
+                correct: 0,
+                explanation: "Ang benching ay ang pagpanatili ng tao bilang backup option habang naghahanap ng mas maganda."
+            },
+            {
+                question: "Ano ang dapat gawin kung ikaw ay biktima ng break up games?",
+                options: ["Move on", "Wait for them", "Play along", "Revenge"],
+                correct: 0,
+                explanation: "Ang pag-move on at paglalayo sa taong naglalaro ng games ay angkop na aksyon."
+            },
+            
+            // Level 81-90: Ex Era
+            {
+                question: "Ano ang ibig sabihin ng 'ex era'?",
+                options: ["Panahon ng pag-move on mula sa ex", "Panahon ng pagiging ex", "Panahon ng pagbabalik ng ex", "Panahon ng pag-iiwas sa ex"],
+                correct: 0,
+                explanation: "Ang ex era ay ang panahon ng pag-move on at paggaling mula sa nakaraang relasyon."
+            },
+            {
+                question: "Ano ang isa sa mga palatandaan na ikaw ay nasa ex era?",
+                options: ["Thinking about your ex less", "Thinking about your ex more", "Stalking your ex", "Contacting your ex"],
+                correct: 0,
+                explanation: "Ang pag-iisip sa ex nang mas kaunti ay isa sa mga palatandaan na ikaw ay nasa ex era at gumagaling na."
+            },
+            {
+                question: "Ano ang dapat gawin sa ex era?",
+                options: ["Focus on self-improvement", "Contact your ex", "Stalk your ex", "Compare new partners to your ex"],
+                correct: 0,
+                explanation: "Ang pagtuon sa sariling pag-unlad ay mahalaga sa ex era upang makapag-move on nang maayos."
+            },
+            {
+                question: "Ano ang isa sa mga hamon ng ex era?",
+                options: ["Temptation to contact the ex", "No temptation", "No challenges", "Easy process"],
+                correct: 0,
+                explanation: "Ang tukso na makipag-ugnayan sa ex ay isa sa mga hamon ng ex era."
+            },
+            {
+                question: "Ano ang dapat gawin upang matagumpay na makalampas sa ex era?",
+                options: ["Delete all reminders of your ex", "Keep all reminders of your ex", "Check your ex's social media", "Ask about your ex from friends"],
+                correct: 0,
+                explanation: "Ang pagtanggal ng lahat ng mga bagay na magpapaalala sa ex ay mahalaga upang matagumpay na makalampas sa ex era."
+            },
+            {
+                question: "Ano ang tawag sa pagbabalik ng ex sa buhay mo?",
+                options: ["Boomerang ex", "Ghost ex", "Zombie ex", "Breadcrumb ex"],
+                correct: 0,
+                explanation: "Ang boomerang ex ay ang tawag sa ex na bumabalik sa buhay mo pagkatapos ng ilang panahon."
+            },
+            {
+                question: "Ano ang tawag sa paghahambing ng bagong partner sa ex?",
+                options: ["Comparison trap", "Healthy comparison", "Normal comparison", "Helpful comparison"],
+                correct: 0,
+                explanation: "Ang comparison trap ay ang paghahambing ng bagong partner sa ex na maaaring makasira sa bagong relasyon."
+            },
+            {
+                question: "Ano ang dapat gawin kung bumalik ang ex sa iyo?",
+                options: ["Think carefully before deciding", "Accept them immediately", "Reject them immediately", "Ask friends what to do"],
+                correct: 0,
+                explanation: "Ang pag-iisip nang mabuti bago magdesisyon ay mahalaga kung bumalik ang ex sa iyo."
+            },
+            {
+                question: "Ano ang isa sa mga paraan upang malaman na tapos ka na sa ex era?",
+                options: ["Feeling happy without your ex", "Feeling sad without your ex", "Missing your ex", "Dreaming about your ex"],
+                correct: 0,
+                explanation: "Ang pagkaramdam ng kaligayahan nang wala ang ex ay isa ng mga palatandaan na tapos ka na sa ex era."
+            },
+            {
+                question: "Ano ang dapat gawin kung hindi ka pa tapos sa ex era?",
+                options: ["Take more time to heal", "Date someone new", "Contact your ex", "Pretend you're over them"],
+                correct: 0,
+                explanation: "Ang pagbibigay ng mas maraming oras upang gumaling ay mahalaga kung hindi ka pa tapos sa ex era."
+            },
+            
+            // Level 91-100: Polygamy vs Monogamy
+            {
+                question: "Ano ang isa sa mga dahilan kung bakit pinipili ng iba ang polygamy kaysa sa monogamy?",
+                options: ["Desire for multiple partners", "Desire for one partner", "Fear of commitment", "Fear of relationships"],
+                correct: 0,
+                explanation: "Ang ilang tao ay pumipili ng polygamy dahil sa kanilang pagnanais na magkaroon ng maraming partners."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan kung bakit pinipili ng iba ang monogamy kaysa sa polygamy?",
+                options: ["Desire for deep connection", "Desire for variety", "Fear of intimacy", "Fear of commitment"],
+                correct: 0,
+                explanation: "Ang ilang tao ay pumipili ng monogamy dahil sa kanilang pagnanais na magkaroon ng malalim na koneksyon sa isang tao."
+            },
+            {
+                question: "Ano ang isa sa mga hamon ng polygamy?",
+                options: ["Time management", "Too much time", "No challenges", "Easy lifestyle"],
+                correct: 0,
+                explanation: "Ang time management o pagmamaneho ng oras ay isa sa mga pangunahing hamon ng polygamy."
+            },
+            {
+                question: "Ano ang isa sa mga hamon ng monogamy?",
+                options: ["Maintaining excitement", "Too much excitement", "No challenges", "Easy lifestyle"],
+                correct: 0,
+                explanation: "Ang pagpapanatili ng excitement o kasiyahan sa relasyon ay isa sa mga hamon ng monogamy."
+            },
+            {
+                question: "Ano ang isa sa mga benepisyo ng polygamy?",
+                options: ["Variety of experiences", "Lack of variety", "Boring lifestyle", "Lonely lifestyle"],
+                correct: 0,
+                explanation: "Ang variety of experiences o iba't ibang karanasan ay isa sa mga benepisyo ng polygamy."
+            },
+            {
+                question: "Ano ang isa sa mga benepisyo ng monogamy?",
+                options: ["Deep emotional connection", "Shallow connection", "No emotional bond", "Lonely lifestyle"],
+                correct: 0,
+                explanation: "Ang malalim na emosyonal na koneksyon ay isa sa mga benepisyo ng monogamy."
+            },
+            {
+                question: "Ano ang dapat gawin upang magtagumpay sa polygamous relationship?",
+                options: ["Fair treatment of all partners", "Favoritism", "Secrecy", "Competition"],
+                correct: 0,
+                explanation: "Ang pantay na pagtrato sa lahat ng partners ay mahalaga upang magtagumpay sa polygamous relationship."
+            },
+            {
+                question: "Ano ang dapat gawin upang magtagumpay sa monogamous relationship?",
+                options: ["Open communication", "Secrecy", "Competition", "Jealousy"],
+                correct: 0,
+                explanation: "Ang bukas na komunikasyon ay mahalaga upang magtagumpay sa monogamous relationship."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan ng pagkabigo ng polygamous relationship?",
+                options: ["Jealousy", "Too much love", "Too much trust", "Too much communication"],
+                correct: 0,
+                explanation: "Ang pagkamapagselos ay isa sa mga pangunahing dahilan ng pagkabigo ng polygamous relationship."
+            },
+            {
+                question: "Ano ang isa sa mga dahilan ng pagkabigo ng monogamous relationship?",
+                options: ["Infidelity", "Too much loyalty", "Too much commitment", "Too much communication"],
+                correct: 0,
+                explanation: "Ang pagtataksil o infidelity ay isa sa mga pangunahing dahilan ng pagkabigo ng monogamous relationship."
+            }
+        ];
+
+        // Game variables
+        let currentLevel = 0;
+        let score = 0;
+        let lives = 3;
+        let soundEnabled = true;
+        let voiceEnabled = true;
+        let gameActive = false;
+
+        // DOM elements
+        const startScreen = document.getElementById('startScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const gameOverScreen = document.getElementById('gameOver');
+        const levelCompleteScreen = document.getElementById('levelComplete');
+        const startBtn = document.getElementById('startBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const soundToggle = document.getElementById('soundToggle');
+        const voiceToggle = document.getElementById('voiceToggle');
+        const character = document.getElementById('character');
+        const currentLevelEl = document.getElementById('currentLevel');
+        const scoreEl = document.getElementById('score');
+        const livesEl = document.getElementById('lives');
+        const progressEl = document.getElementById('progress');
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.getElementById('options');
+        const feedbackEl = document.getElementById('feedback');
+        const finalScoreEl = document.getElementById('finalScore');
+        const gameOverMessageEl = document.getElementById('gameOverMessage');
+        const levelScoreEl = document.getElementById('levelScore');
+
+        // Sound effects
+        const correctSound = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+        const wrongSound = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+        const gameOverSound = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+        const levelUpSound = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+        const clickSound = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+        const voiceGreeting = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+
+        // Initialize game
+        function initGame() {
+            startScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            gameOverScreen.style.display = 'none';
+            levelCompleteScreen.style.display = 'none';
+            currentLevel = 0;
+            score = 0;
+            lives = 3;
+            gameActive = true;
+            updateDisplay();
+            loadLevel();
+            
+            if (soundEnabled) {
+                voiceGreeting.play();
+                setTimeout(() => {
+                    speakText("Welcome to Polygamy vs Monogamy Ex Era Game! Let's test your knowledge about relationships.");
+                }, 1000);
+            }
+        }
+
+        // Update display
+        function updateDisplay() {
+            currentLevelEl.textContent = currentLevel + 1;
+            scoreEl.textContent = score;
+            livesEl.textContent = lives;
+            progressEl.style.width = `${(currentLevel / 100) * 100}%`;
+        }
+
+        // Load level
+        function loadLevel() {
+            if (currentLevel >= 100) {
+                endGame(true);
+                return;
+            }
+
+            const levelData = gameData[currentLevel];
+            questionEl.textContent = levelData.question;
+            optionsEl.innerHTML = '';
+
+            levelData.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option';
+                button.textContent = option;
+                button.addEventListener('click', () => checkAnswer(index));
+                optionsEl.appendChild(button);
+            });
+
+            feedbackEl.textContent = '';
+            
+            if (voiceEnabled) {
+                speakText(levelData.question);
+            }
+        }
+
+        // Check answer
+        function checkAnswer(selectedIndex) {
+            if (!gameActive) return;
+
+            if (soundEnabled) {
+                clickSound.play();
+            }
+
+            const levelData = gameData[currentLevel];
+            const isCorrect = selectedIndex === levelData.correct;
+            const options = document.querySelectorAll('.option');
+            
+            options[selectedIndex].classList.add(isCorrect ? 'correct' : 'incorrect');
+            options[levelData.correct].classList.add('correct');
+
+            if (isCorrect) {
+                score += 10;
+                feedbackEl.textContent = `TAMA! ${levelData.explanation}`;
+                if (soundEnabled) correctSound.play();
+                
+                if (voiceEnabled) {
+                    speakText("Correct! " + levelData.explanation);
+                }
+                
+                setTimeout(() => {
+                    showLevelComplete();
+                }, 2000);
+            } else {
+                lives--;
+                feedbackEl.textContent = `MALI! ${levelData.explanation}`;
+                if (soundEnabled) wrongSound.play();
+                
+                if (voiceEnabled) {
+                    speakText("Wrong! " + levelData.explanation);
+                }
+                
+                if (lives <= 0) {
+                    setTimeout(() => endGame(false), 2000);
+                } else {
+                    setTimeout(() => {
+                        currentLevel++;
+                        updateDisplay();
+                        loadLevel();
+                    }, 2000);
+                }
+            }
+        }
+
+        // Show level complete screen
+        function showLevelComplete() {
+            levelScoreEl.textContent = score;
+            levelCompleteScreen.style.display = 'block';
+            gameScreen.style.display = 'none';
+            
+            if (soundEnabled) {
+                levelUpSound.play();
+            }
+            
+            if (voiceEnabled) {
+                speakText(`Level ${currentLevel + 1} complete! Your score is ${score}.`);
+            }
+        }
+
+        // Continue to next level
+        function continueToNextLevel() {
+            levelCompleteScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            currentLevel++;
+            updateDisplay();
+            loadLevel();
+        }
+
+        // End game
+        function endGame(isWin) {
+            gameActive = false;
+            gameScreen.style.display = 'none';
+            gameOverScreen.style.display = 'block';
+            finalScoreEl.textContent = score;
+            
+            if (isWin) {
+                gameOverMessageEl.textContent = 'Congrats! Natapos mo ang lahat ng 100 levels!';
+                if (voiceEnabled) {
+                    speakText("Congratulations! You completed all 100 levels!");
+                }
+            } else {
+                gameOverMessageEl.textContent = 'Game Over! Subukan ulit!';
+                if (voiceEnabled) {
+                    speakText("Game Over! Try again!");
+                }
+            }
+            
+            if (soundEnabled) {
+                gameOverSound.play();
+            }
+        }
+
+        // Text-to-speech function
+        function speakText(text) {
+            if ('speechSynthesis' in window && voiceEnabled) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'fil-PH';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Event listeners
+        startBtn.addEventListener('click', initGame);
+        restartBtn.addEventListener('click', initGame);
+        continueBtn.addEventListener('click', continueToNextLevel);
+        
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundToggle.innerHTML = soundEnabled 
+                ? '<i class="fas fa-volume-up"></i>'
+                : '<i class="fas fa-volume-mute"></i>';
+        });
+        
+        voiceToggle.addEventListener('click', () => {
+            voiceEnabled = !voiceEnabled;
+            voiceToggle.innerHTML = voiceEnabled 
+                ? '<i class="fas fa-microphone"></i>'
+                : '<i class="fas fa-microphone-slash"></i>';
+        });
+
+        // Character animation
+        character.addEventListener('click', () => {
+            if (soundEnabled) {
+                clickSound.play();
+            }
+            character.style.animation = 'none';
+            setTimeout(() => {
+                character.style.animation = 'bounce 2s infinite';
+            }, 10);
+        });
+    </script>
+</body>
+</html>
